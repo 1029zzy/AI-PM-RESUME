@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import type { ResumeData, PersonalInfo, Skill, Project, Experience, Education } from '../types';
+import type { ResumeData, PersonalInfo } from '../types';
 
 interface EditorFormProps {
   section: keyof ResumeData;
@@ -9,7 +9,7 @@ interface EditorFormProps {
   onCancel: () => void;
 }
 
-export const EditorForm: React.FC<EditorFormProps> = ({ section, itemId, data, onSave, onCancel }) => {
+export const EditorForm: React.FC<EditorFormProps> = ({ section, itemId, data, onSave }) => {
   const [formData, setFormData] = useState<any>({});
 
   useEffect(() => {

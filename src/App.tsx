@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { initialData } from './data';
 import type { ResumeData } from './types';
 import { ResumePreview } from './components/ResumePreview';
