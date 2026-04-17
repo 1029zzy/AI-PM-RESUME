@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+/* A4 Print Setup */
+@media print {
+  @page {
+    size: A4;
+    margin: 0mm !important; /* 强制覆盖所有边距为0，这是唯一能消灭浏览器系统页眉页脚的方法 */
+  }
+  
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    @apply bg-white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  /* 用内边距模拟页边距，同时避开浏览器的 margin 注入 */
+  .resume-container {
+    padding-top: 15mm !important;
+    padding-bottom: 15mm !important;
+  }
+  
+  /* 这个属性让被切断到第二页的容器也能复制出上下的 padding */
+  .resume-container {
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  
+  h2, h3, .section-title {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  
+  p, li, .keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
